@@ -469,7 +469,7 @@ button, select { font-family: inherit; }
   .select select { width: 100%; max-width: none; height: 44px; }
 
   .filters { padding: 3px; }
-  .filter { height: 42px; padding: 0 12px; }
+  .filter { height: 44px; padding: 0 12px; }
 
   .items-table thead { display: none; }
   .items-table, .items-table tbody { display: block; }
