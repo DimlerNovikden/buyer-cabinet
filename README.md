@@ -42,7 +42,7 @@ npm start          # http://localhost:8080 — мини-сервер tools/serve
 npm test           # 13 юнит-тестов логики, данных и сумм
 ```
 
-Порт можно задать: `node tools/serve.mjs 3000` (или `PORT=3000 npm start`). Альтернатива без Node: `python -m http.server 8080` из корня проекта.
+Порт можно задать: `node tools/serve.mjs 3000`. Альтернатива без Node: `python -m http.server 8080` из корня проекта.
 
 Открывать `index.html` двойным кликом нельзя: браузер блокирует `fetch` JSON и ES-модули на `file://`.
 
