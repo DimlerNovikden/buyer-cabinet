@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Заявка № 853933 — кабинет покупателя</title>
+  <meta name="description" content="Учебный прототип кабинета покупателя: статус обработки заявки, подобранные позиции, предварительный итог и счёт.">
+  <meta name="theme-color" content="#f3f5f9">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/inter-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a class="brand" href="./" aria-label="Кабинет покупателя — обновить страницу">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 8.5 12 3 3 8.5v7L12 21l9-5.5z"/>
+            <path d="m3.3 8.6 8.7 5.2 8.7-5.2"/>
+            <path d="M12 13.8V21"/>
+            <path d="m7.5 5.8 9 5.2"/>
+          </svg>
+        </span>
+        <span class="brand__text">Кабинет покупателя</span>
+      </a>
+      <span class="topbar__payer" id="topbar-payer"></span>
+    </div>
+  </header>
+
+  <div class="demo-bar" role="region" aria-label="Демо-режим">
+    <div class="container demo-bar__inner">
+      <div class="demo-bar__info">
+        <span class="demo-badge">
+          <svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 3h6"/><path d="M10 3v6.5L4.6 18a2 2 0 0 0 1.7 3h11.4a2 2 0 0 0 1.7-3L14 9.5V3"/><path d="M7.5 15h9"/>
+          </svg>
+          Демо
+        </span>
+        <p class="demo-bar__text"><strong>Учебный прототип.</strong> Переключайте состояние заявки<span class="demo-bar__more"> — страница покажет, как меняются этапы, итог и счёт</span>.</p>
+      </div>
+      <div class="demo-bar__control">
+        <label for="demo-state">Состояние заявки</label>
+        <div class="select">
+          <select id="demo-state"></select>
+          <span class="select__icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main id="main" class="container page" tabindex="-1">
+    <header class="page-head" id="page-head"></header>
+    <div id="status" class="status-slot"></div>
+    <div class="layout">
+      <aside id="summary" class="side-col" aria-label="Итог, оплата и счёт"></aside>
+      <div class="main-col">
+        <div id="items"></div>
+        <div id="payer"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>Учебный прототип кабинета покупателя · заявка № 853933</p>
+      <p>Все реквизиты, товары, цены и документы вымышленные. Не для реальных платежей.</p>
+    </div>
+  </footer>
+
+  <div class="mobile-cta" id="mobile-cta" hidden></div>
+  <div class="sr-only" id="announcer" aria-live="polite" aria-atomic="true"></div>
+
+  <noscript>
+    <div class="container"><p class="noscript">Для работы прототипа включите JavaScript в браузере.</p></div>
+  </noscript>
+
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

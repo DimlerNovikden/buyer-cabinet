@@ -1,0 +1,11 @@
+{
+  "name": "buyer-cabinet-prototype",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Учебный прототип кабинета покупателя: статусы заявки, подобранные позиции, итог и счёт",
+  "type": "module",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "test": "node --test"
+  }
+}

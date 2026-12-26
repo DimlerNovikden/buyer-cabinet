@@ -1,0 +1,35 @@
+{
+  "note": "Данные только для демонстрации других состояний заявки. Исходная заявка — в order.json. Позиция 10 и суммы для состояний после подбора придуманы для учебного сценария.",
+  "invoiceNumber": "DEMO-853933",
+  "managerEmail": "manager@example.com",
+  "extraMatchedItem": {
+    "id": 10,
+    "supplierName": "Тройник ПВХ для наружной канализации DN160/110, 45°",
+    "supplierSku": "DEMO-010",
+    "unitPriceKopecks": 245000,
+    "lineTotalKopecks": 980000,
+    "shippingEta": "5-7 рабочих дней после оплаты",
+    "status": "matched"
+  },
+  "fullTotalKopecks": 14158600,
+  "invoices": {
+    "preliminary": {
+      "url": "assets/invoices/invoice-DEMO-853933.pdf",
+      "downloadName": "Счёт DEMO-853933 (предварительный).pdf",
+      "title": "Предварительный счёт",
+      "fineprint": "Учебный документ. В счёте учтены только 9 подобранных позиций."
+    },
+    "final_unpaid": {
+      "url": "assets/invoices/invoice-DEMO-853933-full.pdf",
+      "downloadName": "Счёт DEMO-853933.pdf",
+      "title": "Счёт на оплату",
+      "fineprint": "Учебный документ. Не для реальных платежей."
+    },
+    "final_paid": {
+      "url": "assets/invoices/invoice-DEMO-853933-paid.pdf",
+      "downloadName": "Счёт DEMO-853933 (оплачен).pdf",
+      "title": "Счёт оплачен",
+      "fineprint": "Учебный документ. Не для реальных платежей."
+    }
+  }
+}
