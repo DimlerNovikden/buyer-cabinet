@@ -544,6 +544,18 @@ button, select { font-family: inherit; }
   .filters { display: flex; width: 100%; }
   .filter { flex: 1 1 0; justify-content: center; gap: 4px; padding: 0 4px; font-size: 12px; }
 }
+/* Очень узкие экраны (складные телефоны, ≈280 px). */
+@media (max-width: 300px) {
+  .filters { gap: 0; padding: 2px; }
+  .filter { gap: 3px; padding: 0 3px; font-size: 11px; }
+  .filter__count { min-width: 18px; padding: 1px 4px; font-size: 11px; }
+  .client-name { font-size: 14px; }
+  .summary__amount { font-size: 28px; }
+}
+@media (max-width: 250px) {
+  .filters { flex-wrap: wrap; }
+  .filter { flex: 1 1 auto; }
+}
 @media (max-width: 420px) {
   .mobile-cta__info { display: none; }
   .mobile-cta .btn { width: 100%; }
