@@ -92,6 +92,36 @@ def run_state_checks(page, base, viewport_name):
     print(f'[ok] {viewport_name}: все 8 состояний проверены')
 
 
+def run_mobile_checks(page, base):
+    """Закреплённая кнопка счёта, цели касания и отсутствие перекрытия подвала на телефоне."""
+    page.goto(base, wait_until='networkidle')
+    page.wait_for_selector('.mobile-cta:not([hidden])')
+    check(page.locator('.mobile-cta').is_visible(), 'на первом экране закреплённая кнопка счёта должна быть видна')
+
+    small = page.evaluate("""() => [...document.querySelectorAll('a[href], button, select')]
+        .filter((el) => !el.classList.contains('skip-link') && getComputedStyle(el).display !== 'none' && el.getBoundingClientRect().width > 0)
+        .map((el) => { const r = el.getBoundingClientRect(); return { t: (el.innerText || '').trim().replace(/\\s+/g, ' ').slice(0, 24), w: Math.round(r.width), h: Math.round(r.height) }; })
+        .filter((t) => t.w < 44 || t.h < 44)""")
+    check(not small, f'цели касания меньше 44px: {small}')
+
+    page.locator('#summary [data-invoice-link]').scroll_into_view_if_needed()
+    page.evaluate("() => document.querySelector('#summary [data-invoice-link]').scrollIntoView({ block: 'center' })")
+    page.wait_for_timeout(350)
+    check(not page.locator('.mobile-cta').is_visible(), 'закреплённая кнопка должна скрываться, пока кнопка в карточке итога на экране')
+    check(page.locator('#summary [data-invoice-link]').is_visible(), 'кнопка счёта в карточке итога должна быть видна')
+
+    page.evaluate("() => window.scrollTo(0, 0)")
+    page.wait_for_timeout(350)
+    check(page.locator('.mobile-cta').is_visible(), 'закреплённая кнопка должна возвращаться после прокрутки от карточки итога')
+
+    page.evaluate("() => window.scrollTo(0, document.documentElement.scrollHeight)")
+    page.wait_for_timeout(350)
+    footer_bottom = page.evaluate("() => Math.round(document.querySelector('.footer__inner').getBoundingClientRect().bottom)")
+    bar_top = page.evaluate("() => Math.round(document.querySelector('.mobile-cta').getBoundingClientRect().top)")
+    check(footer_bottom <= bar_top, f'подвал перекрыт закреплённой кнопкой: footer bottom {footer_bottom} > bar top {bar_top}')
+    print('[ok] mobile: закреплённая кнопка, цели касания ≥44px, подвал не перекрыт')
+
+
 def run_download_checks(page, base):
     cases = [
         ('processing', 'invoice-DEMO-853933.pdf', '131 786,00'),
@@ -208,7 +238,7 @@ def main():
         with sync_playwright() as p:
             browser = launch(p)
             for name, viewport in [('desktop', {'width': 1440, 'height': 1000}), ('tablet', {'width': 1024, 'height': 900}), ('mobile', {'width': 390, 'height': 844})]:
-                context = browser.new_context(viewport=viewport, locale='ru-RU')
+                context = browser.new_context(viewport=viewport, locale='ru-RU', has_touch=(name == 'mobile'), is_mobile=(name == 'mobile'))
                 page = context.new_page()
                 console_errors = []
                 page.on('console', lambda msg: console_errors.append(msg.text) if msg.type == 'error' else None)
@@ -218,6 +248,8 @@ def main():
                 if name == 'desktop':
                     run_interaction_checks(page, base)
                     run_download_checks(page, base)
+                if name == 'mobile':
+                    run_mobile_checks(page, base)
                 check(not console_errors, f'{name}: ошибки в консоли: {console_errors}')
                 context.close()
             browser.close()

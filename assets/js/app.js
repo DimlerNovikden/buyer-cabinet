@@ -58,10 +58,16 @@ function render(stateId, { announce = false } = {}) {
   if (announce) els.announcer.textContent = `Показано состояние: ${sc.status.pill}`;
 }
 
+let ctaObserver = null;
+
 function renderMobileCta(sc) {
+  ctaObserver?.disconnect();
+  ctaObserver = null;
+
   const invoice = sc.invoice;
   if (!invoice) {
     els.mobileCta.hidden = true;
+    els.mobileCta.classList.remove('is-hidden');
     els.mobileCta.innerHTML = '';
     document.body.classList.remove('has-mobile-cta');
     return;
@@ -69,6 +75,7 @@ function renderMobileCta(sc) {
 
   const amount = sc.summary.amount ?? sc.summary.amountText;
   els.mobileCta.hidden = false;
+  els.mobileCta.classList.remove('is-hidden');
   els.mobileCta.innerHTML = `
     <div class="container mobile-cta__inner">
       <div class="mobile-cta__info">
@@ -80,6 +87,15 @@ function renderMobileCta(sc) {
       </a>
     </div>`;
   document.body.classList.add('has-mobile-cta');
+
+  // Закреплённая кнопка не дублирует кнопку в карточке итога, пока та видна на экране.
+  const inlineCta = els.summary.querySelector('[data-invoice-link]');
+  if (inlineCta && 'IntersectionObserver' in window) {
+    ctaObserver = new IntersectionObserver(([entry]) => {
+      els.mobileCta.classList.toggle('is-hidden', entry.isIntersecting);
+    }, { rootMargin: '0px 0px -84px 0px', threshold: 0.9 });
+    ctaObserver.observe(inlineCta);
+  }
 }
 
 function onSelectChange() {
