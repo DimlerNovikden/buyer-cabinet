@@ -432,7 +432,16 @@ button, select { font-family: inherit; }
   .summary__amount { font-size: 34px; }
   .summary__pay { margin-top: 16px; padding-top: 16px; }
 
-  .stepper { flex-direction: column; padding-bottom: 16px; margin-bottom: 18px; }
+  /* На телефоне сначала ответы «сейчас / дальше / что делать», затем маршрут этапов. */
+  .status-card { display: flex; flex-direction: column; }
+  .status-body { order: 1; }
+  .question { order: 2; }
+  .action { order: 3; }
+  .stepper {
+    order: 4; flex-direction: column;
+    margin: 18px 0 0; padding: 18px 0 0;
+    border-top: 1px solid var(--line); border-bottom: 0;
+  }
   .step { flex: none; flex-direction: row; align-items: center; gap: 12px; min-height: 36px; padding: 4px 0; text-align: left; }
   .step::before { top: -18px; left: 13px; right: auto; width: 2px; height: 36px; }
   .step__label { font-size: 13.5px; }
@@ -446,13 +455,21 @@ button, select { font-family: inherit; }
   .action__cta--invoice { display: none; }
   .action__cta .btn { width: 100%; }
 
+  .topbar__inner { min-height: 54px; padding-top: 5px; padding-bottom: 5px; }
+  .brand { min-height: 44px; }
   .topbar__payer { display: none; }
-  .demo-bar__inner { padding-top: 12px; padding-bottom: 12px; }
-  .demo-bar__info { flex: 1 1 100%; align-items: center; }
-  .demo-bar__more { display: none; }
-  .demo-bar__control { width: 100%; }
+  .page-head .meta-chip { display: none; }
+  /* Компактная демо-полоса: значок «Демо» и переключатель в одну строку. */
+  .demo-bar__inner { flex-wrap: nowrap; gap: 10px; padding-top: 9px; padding-bottom: 9px; }
+  .demo-bar__info { display: contents; }
+  .demo-bar__text { display: none; }
+  .demo-bar__control { flex: 1 1 auto; width: auto; min-width: 0; gap: 0; }
+  .demo-bar__control label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
   .select { flex: 1; min-width: 0; }
-  .select select { width: 100%; max-width: none; }
+  .select select { width: 100%; max-width: none; height: 44px; }
+
+  .filters { padding: 3px; }
+  .filter { height: 42px; padding: 0 12px; }
 
   .items-table thead { display: none; }
   .items-table, .items-table tbody { display: block; }
@@ -514,10 +531,6 @@ button, select { font-family: inherit; }
   .mobile-cta__amount { font-size: 17px; font-weight: 750; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .mobile-cta .btn { flex-shrink: 0; height: 46px; padding: 0 16px; }
 }
-@media (max-width: 600px) {
-  /* Подпись остаётся для скринридеров, а селект получает всю ширину строки. */
-  .demo-bar__control label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
-}
 @media (max-width: 340px) {
   .filters { display: flex; width: 100%; }
   .filter { flex: 1 1 0; justify-content: center; gap: 4px; padding: 0 4px; font-size: 12px; }
@@ -530,9 +543,6 @@ button, select { font-family: inherit; }
   .payer-grid { gap: 12px 16px; }
 }
 @media (max-width: 560px) {
-  .topbar__inner { min-height: 54px; }
-  .page-head__meta { width: 100%; }
-  .demo-bar__text { font-size: 12.5px; }
   .action__cta .btn { white-space: normal; height: auto; min-height: 44px; padding-top: 10px; padding-bottom: 10px; line-height: 1.25; }
 }
 @media (prefers-reduced-motion: reduce) {
